@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuvarani KS — Diagnostics R&amp;D Engineer</title>
+<meta name="description" content="Portfolio of Yuvarani KS: lateral flow assays, centrifugal microfluidics and sensor systems for point-of-care diagnostics. Based in Freiburg, Germany.">
+<style>
+  /* ===== COLORS: edit here to match your old portfolio palette ===== */
+  :root{
+    --bg:#f3fafa;        /* page background */
+    --card:#ffffff;      /* cards */
+    --fg:#0b2545;        /* main text (deep navy) */
+    --muted:#4f6477;     /* secondary text */
+    --line:#d3e6e6;      /* borders */
+    --accent:#009a9a;    /* teal: links, buttons, signal lines */
+    --accent-soft:#dff4f3;
+    --test:#ff4d6a;      /* red/pink: the "test line" highlight */
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;background:rgba(243,250,250,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px;font-size:14px;align-items:center}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--accent)}
+  nav .brand{font-weight:700;color:var(--fg);margin-right:auto}
+
+  header{padding:52px 0 8px}
+  .kicker{color:var(--accent);font-size:14px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:8px 0 6px}
+  .tag{font-size:20px;color:var(--muted);margin:0 0 16px}
+  .intro{font-size:17px;max-width:700px}
+  .avail{display:inline-block;background:var(--accent-soft);border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:14px;font-weight:600}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;border:2px solid var(--accent);text-decoration:none;font-size:15px;font-weight:600;color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn:hover{transform:translateY(-1px)}
+
+  /* ===== pulse -> sine wave ===== */
+  .signal{margin:26px 0 4px;width:100%;height:auto;display:block}
+  .signal .grid{stroke:var(--line);stroke-width:1}
+  .signal .glow{fill:none;stroke:var(--accent);stroke-width:7;opacity:.14;stroke-linecap:round;stroke-linejoin:round}
+  .signal .trace{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1;stroke-dashoffset:1;animation:draw 7s ease-in-out infinite}
+  .signal .glow{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 7s ease-in-out infinite}
+  .signal .dot{fill:var(--test)}
+  @keyframes draw{
+    0%{stroke-dashoffset:1;opacity:1}
+    55%{stroke-dashoffset:0;opacity:1}
+    88%{stroke-dashoffset:0;opacity:1}
+    100%{stroke-dashoffset:0;opacity:0}
+  }
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:14px 16px}
+  .stat:nth-child(2n){border-top-color:var(--test)}
+  .stat b{display:block;font-size:22px}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  section{padding:36px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+  h2::after{content:"";flex:1;height:10px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 q10 -9 20 0 t20 0' fill='none' stroke='%23009a9a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/40px 10px;opacity:.55}
+  h3{font-size:18px;margin:0}
+  .role{margin-bottom:24px}
+  .meta{color:var(--muted);font-size:14px}
+  .role ul,.project ul{margin:8px 0 0;padding-left:20px}
+  .role li,.project li{margin:4px 0}
+  .project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:20px}
+  .badge{display:inline-block;background:var(--accent-soft);color:#006d6d;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+  .badge.alt{background:#ffe3e8;color:#b3203a}
+
+  /* lateral flow strip figure */
+  .figure{margin:16px 0 4px;text-align:center}
+  .figure svg{max-width:100%;height:auto}
+  .figure figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+  .tline{animation:appear 5s ease-in-out infinite}
+  @keyframes appear{0%,15%{opacity:0}40%,100%{opacity:1}}
+
+  .skills h3{font-size:15px;color:var(--muted);margin:18px 0 6px;font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{background:var(--accent-soft);border-radius:6px;padding:3px 10px;font-size:14px}
+  .chips.light span{background:transparent;border:1px solid var(--line);color:var(--muted)}
+
+  footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+
+  @media (prefers-reduced-motion: reduce){
+    .signal .trace,.signal .glow{animation:none;stroke-dashoffset:0}
+    .tline{animation:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Yuvarani KS</span>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="wrap">
+  <div class="kicker">Freiburg, Germany</div>
+  <h1>Yuvarani KS</h1>
+  <p class="tag">Diagnostics R&amp;D engineer: lateral flow, microfluidics &amp; sensor systems</p>
+  <p class="intro">
+    I develop point-of-care diagnostics, from the assay chemistry to the microfluidic hardware that carries it.
+    My master's thesis integrated a lateral flow immunoassay onto a centrifugal microfluidic disk for tuberculosis
+    detection (limit of detection 1–5 ng/mL). Before moving into research, I spent four years delivering enterprise
+    software at Tata Consultancy Services, which is where I learned to work to deadlines and hand work over cleanly.
+  </p>
+  <p class="intro">
+    I am looking for R&amp;D or engineering roles in diagnostics, sensing or instrumentation.
+    Open to relocation within Germany, the Netherlands and Switzerland.
+  </p>
+  <p><span class="avail">Available from <span id="avail-date">1 December 2026</span></span></p>
+  <div class="cta">
+    <a class="btn primary" href="#contact">Get in touch</a>
+    <a class="btn" href="CV_Yuva.pdf">Download CV (PDF)</a>
+    <a class="btn" href="https://linkedin.com/in/yuvakasi">LinkedIn</a>
+  </div>
+
+  <!-- pulse (diagnostics) flowing into a sine wave (signal analysis / measurement) -->
+  <svg class="signal" viewBox="0 0 900 120" role="img" aria-label="A heartbeat pulse turning into a sine wave, representing diagnostics and signal measurement">
+    <g class="grid">
+      <line x1="0" y1="20" x2="900" y2="20"/><line x1="0" y1="60" x2="900" y2="60"/><line x1="0" y1="100" x2="900" y2="100"/>
+    </g>
+    <path class="glow" pathLength="1" d="M0,60 L150,60 L170,52 L190,60 L215,60 L228,70 L245,8 L262,105 L275,60 L310,60 L335,48 L360,60 L380,60 q32.5,-50 65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0"/>
+    <path class="trace" pathLength="1" d="M0,60 L150,60 L170,52 L190,60 L215,60 L228,70 L245,8 L262,105 L275,60 L310,60 L335,48 L360,60 L380,60 q32.5,-50 65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0"/>
+    <circle class="dot" cx="245" cy="8" r="4.5"/>
+  </svg>
+
+  <div class="stats">
+    <div class="stat"><b>1–5 ng/mL</b><span>TB biomarker LoD, lateral flow assay on a microfluidic disk</span></div>
+    <div class="stat"><b>4 years</b><span>enterprise software delivery, TCS</span></div>
+    <div class="stat"><b>4 labs</b><span>IMTEK, LivMats, Fraunhofer ISE, Hahn-Schickard</span></div>
+    <div class="stat"><b>3rd of 227</b><span>Bachelor's cohort, Anna University</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="role">
+    <div class="meta">Jun 2026 – present</div>
+    <h3>Research Assistant, Sensor Systems (Wissenschaftliche Hilfskraft, post-master)</h3>
+    <div class="meta">LivMats, University of Freiburg</div>
+    <ul>
+      <li>Develop and characterize triboelectric nanogenerator (TENG) systems for vibration energy harvesting and sensing</li>
+      <li>Build measurement setups and analyze sensor signals in Python (FFT, crest factor, wavelet transforms)</li>
+      <li>Troubleshoot measurement issues and improve experiments through structured data analysis</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="meta">Nov 2024 – Dec 2025</div>
+    <h3>Research Assistant, Bioassay Development &amp; Microfluidics</h3>
+    <div class="meta">IMTEK, University of Freiburg, in collaboration with Hahn-Schickard</div>
+    <ul>
+      <li>Led the assay side of a tuberculosis diagnostics project end to end (master's thesis, see Projects)</li>
+      <li>Fluorescence measurements and quantitative ImageJ analysis of assay performance</li>
+      <li>Developed protocols and wrote the technical documentation</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="meta">May 2024 – Apr 2025</div>
+    <h3>Research Assistant, Material Science</h3>
+    <div class="meta">LivMats, University of Freiburg</div>
+    <ul>
+      <li>COMSOL Multiphysics simulations validated against experimental measurements</li>
+      <li>Material characterization and sensor integration</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="meta">Jul 2023 – Nov 2023</div>
+    <h3>Research Assistant, Microscopy &amp; Measurements</h3>
+    <div class="meta">Fraunhofer Institute for Solar Energy Systems ISE</div>
+    <ul>
+      <li>Microscopy, cleanroom procedures and precision measurements</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="meta">Oct 2022 – Feb 2024</div>
+    <h3>Research Assistant, Web Application Development</h3>
+    <div class="meta">IMTEK, University of Freiburg</div>
+    <ul>
+      <li>Built a browser-based surface analysis tool for the simulation department (JavaScript, HTML, CSS/Bootstrap)</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="meta">Dec 2017 – May 2022</div>
+    <h3>System Engineer &amp; Application Developer</h3>
+    <div class="meta">Tata Consultancy Services, Kochi, India</div>
+    <ul>
+      <li>Built responsive front-end interfaces for Allianz Australia Insurance and a Digi Store Industry 4.0 project (JavaScript, AngularJS, Java, Spring Security)</li>
+      <li>Worked directly with international clients and cross-functional teams in Agile/Scrum; unit testing with Jasmine</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <article class="project">
+    <span class="badge">Master's thesis · IMTEK × Hahn-Schickard</span>
+    <h3>Lateral flow assay on a centrifugal microfluidic platform for tuberculosis diagnosis</h3>
+    <p>
+      Sputum-based TB testing is slow and hard to deploy outside a laboratory. This project targeted
+      lipoarabinomannan (LAM) as a non-invasive biomarker and integrated a lateral flow immunoassay directly onto a
+      centrifugal microfluidic disk, a novel integration to our knowledge, as a step toward point-of-care TB diagnosis without a sputum sample.
+    </p>
+
+    <figure class="figure">
+      <svg width="420" height="110" viewBox="0 0 420 110" role="img" aria-label="Lateral flow test strip schematic with sample pad, test line and control line">
+        <rect x="10" y="30" width="400" height="44" rx="10" fill="#ffffff" stroke="#9fc9c9" stroke-width="2"/>
+        <rect x="10" y="30" width="70" height="44" rx="10" fill="#dff4f3" stroke="#9fc9c9" stroke-width="2"/>
+        <rect x="170" y="30" width="190" height="44" fill="#f7fcfc"/>
+        <rect class="tline" x="215" y="30" width="6" height="44" fill="#ff4d6a"/>
+        <rect x="285" y="30" width="6" height="44" fill="#009a9a"/>
+        <path d="M95 52 H195" stroke="#009a9a" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+        <path d="M195 52 l-8 -5 v10 z" fill="#009a9a"/>
+        <text x="45" y="98" font-size="13" text-anchor="middle" fill="#4f6477">Sample</text>
+        <text x="218" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#ff4d6a">T</text>
+        <text x="288" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#009a9a">C</text>
+        <text x="253" y="98" font-size="13" text-anchor="middle" fill="#4f6477">Test / Control</text>
+      </svg>
+      <figcaption>Lateral flow test strip (schematic): sample, test line (T), control line (C)</figcaption>
+    </figure>
+
+    <ul>
+      <li>Optimized assay sensitivity to a limit of detection of 1–5 ng/mL</li>
+      <li>Diagnosed the root causes of microfluidic flow failures and redesigned the disk geometry and protocol around them</li>
+      <li>Validated results with fluorescence microscopy and quantitative ImageJ analysis</li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <span class="badge alt">Ongoing research · LivMats, University of Freiburg</span>
+    <h3>TENG vibration sensing: measurement and signal analysis</h3>
+    <p>
+      Experimental work on triboelectric nanogenerators as vibration energy harvesters and sensors. The project is ongoing, so no results are shown here.
+    </p>
+    <ul>
+      <li>Measurement setups and oscilloscope-based signal acquisition</li>
+      <li>Python signal analysis: FFT, crest factor and wavelet transforms</li>
+      <li>Rectifier and energy storage circuits on breadboard, including troubleshooting</li>
+    </ul>
+  </article>
+</section>
+
+<section id="skills" class="skills">
+  <h2>Skills</h2>
+  <p class="meta">Grouped by depth, so you can see what I use hands-on and what I know from coursework.</p>
+
+  <h3>Hands-on (thesis and research work)</h3>
+  <div class="chips">
+    <span>Lateral flow immunoassay</span><span>Sandwich ELISA</span><span>EDC/NHS coupling</span>
+    <span>Centrifugal microfluidics</span><span>Lab-on-disk fabrication</span><span>Laser cutting &amp; bonding</span>
+    <span>Fluorescence microscopy</span><span>Plate reader</span><span>Cleanroom / lithography</span>
+    <span>TENG / vibration energy harvesting</span><span>Oscilloscope &amp; signal analysis</span><span>Breadboard prototyping</span>
+    <span>Python</span><span>MATLAB</span><span>LabVIEW</span><span>Origin</span><span>ImageJ / Fiji</span>
+    <span>COMSOL Multiphysics</span><span>JavaScript / AngularJS</span><span>Java / Spring Security</span><span>REST APIs</span>
+    <span>Agile / Scrum</span><span>Jira</span><span>SOP &amp; protocol writing</span>
+  </div>
+
+  <h3>Working knowledge (coursework or limited project use)</h3>
+  <div class="chips light">
+    <span>PCR / qPCR</span><span>Nucleic acid extraction</span><span>Cell culture</span><span>Chromatography</span><span>Electrophoresis</span>
+    <span>SolidWorks</span><span>ANSYS</span><span>SQL</span><span>3D printing</span>
+    <span>PID / PLC / SCADA</span><span>Power electronics</span><span>Microcontrollers (Arduino)</span>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="role">
+    <h3>M.Sc. Embedded Systems Engineering</h3>
+    <div class="meta">Albert-Ludwigs-Universität Freiburg, Germany · May 2022 – Oct 2025 · grade 2.1 (German scale)</div>
+    <p>Biomedical option within Advanced Microsystems, plus biotechnology subjects. Thesis at IMTEK/Hahn-Schickard (see Projects).</p>
+  </div>
+  <div class="role">
+    <h3>B.E. Instrumentation and Control Engineering</h3>
+    <div class="meta">Sri Sairam Engineering College, Anna University, Chennai · Jun 2013 – Apr 2017 · grade 1.6 (German scale) · rank 3rd of 227</div>
+  </div>
+
+  <h3 style="margin-top:22px">Awards</h3>
+  <ul>
+    <li>Best Presenter Award, International Conference on Latest Trends (2016): nanomedibots for pulmonary arterial hypertension</li>
+  </ul>
+
+  <h3 style="margin-top:22px">Languages</h3>
+  <p>Tamil (native) · English (C1) · German (B1, targeting B2 by February 2027)</p>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 style="margin-top:0">Contact</h2>
+    <p>
+      <a href="mailto:yuvaranikasinathan21@gmail.com">yuvaranikasinathan21@gmail.com</a> ·
+      <a href="https://linkedin.com/in/yuvakasi">linkedin.com/in/yuvakasi</a><br>
+      Freiburg im Breisgau, Germany
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Availability date: always the 1st of next month (in November it shows 1 December).
+  (function () {
+    try {
+      var now = new Date();
+      var next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      document.getElementById("avail-date").textContent = "1 " + months[next.getMonth()] + " " + next.getFullYear();
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>
