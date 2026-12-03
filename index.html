@@ -3,332 +3,614 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yuvarani KS — Diagnostics R&amp;D Engineer</title>
-<meta name="description" content="Portfolio of Yuvarani KS: lateral flow assays, centrifugal microfluidics and sensor systems for point-of-care diagnostics. Based in Freiburg, Germany.">
+<title>Yuvarani Kasinathan — Microfluidics R&amp;D and Embedded Systems Engineer</title>
+<meta name="description" content="Yuvarani Kasinathan: microfluidics, biomedical diagnostic devices, sensors and embedded systems. Based in Freiburg, Germany.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* ===== COLORS: edit here to match your old portfolio palette ===== */
-  :root{
-    --bg:#f3fafa;        /* page background */
-    --card:#ffffff;      /* cards */
-    --fg:#0b2545;        /* main text (deep navy) */
-    --muted:#4f6477;     /* secondary text */
-    --line:#d3e6e6;      /* borders */
-    --accent:#009a9a;    /* teal: links, buttons, signal lines */
-    --accent-soft:#dff4f3;
-    --test:#ff4d6a;      /* red/pink: the "test line" highlight */
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  a{color:var(--accent)}
-  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+/* ===== Colour palette: change here ===== */
+:root{
+  --night:#17123d;  /* hero and contact background */
+  --ink:#1d1947;    /* text */
+  --muted:#5a5780;
+  --paper:#f5f4fc;
+  --card:#ffffff;
+  --line:#dedcf0;
+  --indigo:#4b3fd1; /* links, structure */
+  --aqua:#35e0d0;   /* microsystem signal */
+  --pulse:#ff4f8b;  /* heartbeat signal */
+  --amber:#ffbc4b;  /* fluorescence */
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--body)}
+a{color:var(--indigo)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);line-height:1.15}
+h2{font-size:clamp(28px,4.5vw,40px);margin:0 0 8px}
+h3{font-size:19px;margin:0}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 30px}
 
-  nav{position:sticky;top:0;background:rgba(243,250,250,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
-  nav .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px;font-size:14px;align-items:center}
-  nav a{color:var(--muted);text-decoration:none}
-  nav a:hover{color:var(--accent)}
-  nav .brand{font-weight:700;color:var(--fg);margin-right:auto}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(23,18,61,.95);backdrop-filter:blur(8px)}
+nav .wrap{max-width:1080px;display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;font:700 17px var(--display);margin-right:auto;text-decoration:none;white-space:nowrap}
+.brand svg{width:34px;height:22px;fill:none;stroke:var(--pulse);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.brand .base{opacity:.35;animation:none;stroke-dasharray:none}
+.brand path{stroke-dasharray:100;animation:beatline 1.8s linear infinite}
+@keyframes beatline{from{stroke-dashoffset:100}to{stroke-dashoffset:-100}}
+.links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.links a{color:#cbc8f0;text-decoration:none;font-size:14px;white-space:nowrap;padding:3px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover,.links a.on{color:#fff;border-color:var(--aqua)}
+#progress{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--aqua),var(--pulse))}
 
-  header{padding:52px 0 8px}
-  .kicker{color:var(--accent);font-size:14px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
-  h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:8px 0 6px}
-  .tag{font-size:20px;color:var(--muted);margin:0 0 16px}
-  .intro{font-size:17px;max-width:700px}
-  .avail{display:inline-block;background:var(--accent-soft);border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:14px;font-weight:600}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .btn{display:inline-block;padding:10px 18px;border-radius:10px;border:2px solid var(--accent);text-decoration:none;font-size:15px;font-weight:600;color:var(--accent)}
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn:hover{transform:translateY(-1px)}
+/* hero */
+header{background:radial-gradient(900px 500px at 85% 0%,#33257a 0%,transparent 70%),var(--night);color:#fff;padding:54px 0 30px;overflow:hidden}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:center}
+h1{font-size:clamp(38px,6.6vw,68px);margin:0 0 12px;letter-spacing:-.02em}
+.role{font:500 clamp(19px,2.6vw,25px)/1.35 var(--display);margin:0 0 16px;color:#e4e2ff;min-height:2.7em}
+.role .typed{color:var(--aqua)}
+.caret{display:inline-block;width:2px;height:1em;background:var(--aqua);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+header p.intro{color:#cbc8f0;max-width:58ch;margin:0 0 20px}
+.facts{font-size:14px;color:#cbc8f0;margin:0 0 22px}
+.facts b{color:#fff}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--aqua);margin-right:7px;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(53,224,208,.7)}100%{box-shadow:0 0 0 10px rgba(53,224,208,0)}}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid #8f89d6;color:#fff;transition:transform .2s,box-shadow .2s}
+.btn.main{background:var(--pulse);border-color:var(--pulse);color:#220a22}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.photo{display:block;width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--aqua);margin:0 0 18px}
 
-  /* ===== pulse -> sine wave ===== */
-  .signal{margin:26px 0 4px;width:100%;height:auto;display:block}
-  .signal .grid{stroke:var(--line);stroke-width:1}
-  .signal .glow{fill:none;stroke:var(--accent);stroke-width:7;opacity:.14;stroke-linecap:round;stroke-linejoin:round}
-  .signal .trace{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:1;stroke-dashoffset:1;animation:draw 7s ease-in-out infinite}
-  .signal .glow{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 7s ease-in-out infinite}
-  .signal .dot{fill:var(--test)}
-  @keyframes draw{
-    0%{stroke-dashoffset:1;opacity:1}
-    55%{stroke-dashoffset:0;opacity:1}
-    88%{stroke-dashoffset:0;opacity:1}
-    100%{stroke-dashoffset:0;opacity:0}
-  }
+/* centrifugal disk */
+.disk{width:100%;max-width:300px;justify-self:center}
+.disk svg{width:100%;height:auto;display:block}
+.spin{transform-origin:150px 150px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flow{stroke-dasharray:3 9;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.spot{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{opacity:.25}}
+.disk p{font-size:13px;color:#a9a5da;text-align:center;margin:8px 0 0}
 
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0 6px}
-  .stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:14px 16px}
-  .stat:nth-child(2n){border-top-color:var(--test)}
-  .stat b{display:block;font-size:22px}
-  .stat span{font-size:13px;color:var(--muted)}
+/* signal */
+.scope{margin-top:34px;border:1px solid #3a317c;border-radius:18px;background:#100c2e;padding:8px 8px 12px}
+.scope canvas{display:block;width:100%;height:210px}
+.legend{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;font-size:13px;color:#cbc8f0;padding:4px 10px 0}
+.legend span:nth-child(1){color:var(--aqua)}
+.legend span:nth-child(2){text-align:center}
+.legend span:nth-child(3){text-align:right;color:var(--pulse)}
+.pause{margin-top:10px;background:none;border:0;color:#a9a5da;font:13px var(--body);cursor:pointer;text-decoration:underline;padding:4px 0}
+body.paused *{animation-play-state:paused!important}
 
-  section{padding:36px 0;border-top:1px solid var(--line)}
-  h2{font-size:26px;margin:0 0 18px;display:flex;align-items:center;gap:12px}
-  h2::after{content:"";flex:1;height:10px;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 q10 -9 20 0 t20 0' fill='none' stroke='%23009a9a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/40px 10px;opacity:.55}
-  h3{font-size:18px;margin:0}
-  .role{margin-bottom:24px}
-  .meta{color:var(--muted);font-size:14px}
-  .role ul,.project ul{margin:8px 0 0;padding-left:20px}
-  .role li,.project li{margin:4px 0}
-  .project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:20px}
-  .badge{display:inline-block;background:var(--accent-soft);color:#006d6d;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:8px}
-  .badge.alt{background:#ffe3e8;color:#b3203a}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:34px}
+.stat{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.stat b{display:block;font:700 30px var(--display);color:var(--indigo)}
+.stat > span{font-size:13.5px;color:var(--muted);display:block;line-height:1.45}
 
-  /* lateral flow strip figure */
-  .figure{margin:16px 0 4px;text-align:center}
-  .figure svg{max-width:100%;height:auto}
-  .figure figcaption{font-size:13px;color:var(--muted);margin-top:4px}
-  .tline{animation:appear 5s ease-in-out infinite}
-  @keyframes appear{0%,15%{opacity:0}40%,100%{opacity:1}}
+section{padding:68px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(55,40,150,.14);border-color:var(--indigo)}
+.card p{color:var(--muted);margin:8px 0 0}
+.card ul,.item ul{margin:10px 0 0;padding-left:19px}
+li{margin:5px 0}
+li::marker{color:var(--indigo)}
+.icon{width:52px;height:52px;margin-bottom:14px;fill:none;stroke:var(--indigo);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.icon .a{stroke:var(--pulse)}
+.card:hover .icon .a{stroke-dasharray:6 5;animation:flow .8s linear infinite}
 
-  .skills h3{font-size:15px;color:var(--muted);margin:18px 0 6px;font-weight:700}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chips span{background:var(--accent-soft);border-radius:6px;padding:3px 10px;font-size:14px}
-  .chips.light span{background:transparent;border:1px solid var(--line);color:var(--muted)}
+/* thesis */
+.thesis{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,38px)}
+.thesis h3{font-size:clamp(20px,3vw,26px);max-width:32ch}
+.where{color:var(--indigo);font-weight:600;font-size:14.5px;margin:6px 0 0}
+figure{margin:28px 0;text-align:center;background:var(--paper);border-radius:16px;padding:22px 12px 14px}
+figure svg{width:100%;max-width:560px;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.tline{animation:appear 5s ease-in-out infinite}
+@keyframes appear{0%,15%{opacity:0}40%,100%{opacity:1}}
+.sample-flow{animation:flow .8s linear infinite}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
+.steps div{border-top:3px solid var(--line);padding-top:10px;font-size:14.5px;position:relative}
+.steps div::before{content:"";position:absolute;top:-3px;left:0;height:3px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;animation:fill 8s ease-in-out infinite}
+.steps div:nth-child(2)::before{animation-delay:1.2s}
+.steps div:nth-child(3)::before{animation-delay:2.4s}
+.steps div:nth-child(4)::before{animation-delay:3.6s}
+@keyframes fill{0%{transform:scaleX(0);opacity:1}15%,80%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.steps strong{display:block;font-family:var(--display)}
 
-  footer{padding:30px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+/* timeline */
+.timeline{position:relative;padding-left:34px}
+.timeline::before,.timeline .grow{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+.timeline .grow{background:linear-gradient(var(--aqua),var(--indigo),var(--pulse));transform-origin:50% 0}
+.timeline .grow::before{content:none}
+.item{position:relative;margin-bottom:30px}
+.item::before{content:"";position:absolute;left:-34px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--indigo);z-index:1;transition:background .3s,box-shadow .3s}
+.item.seen::before{background:var(--pulse);box-shadow:0 0 0 6px rgba(255,79,139,.18)}
+.date{font-size:14px;color:var(--muted)}
+.org{color:var(--indigo);font-weight:600;font-size:14.5px}
 
-  @media (prefers-reduced-motion: reduce){
-    .signal .trace,.signal .glow{animation:none;stroke-dashoffset:0}
-    .tline{animation:none;opacity:1}
-  }
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:14px;transition:transform .2s,background .2s,color .2s}
+.chips span:hover{background:var(--indigo);color:#fff;transform:translateY(-3px)}
+.ticker{margin-top:68px;overflow:hidden;background:var(--indigo);color:#fff;padding:12px 0;white-space:nowrap}
+.ticker div{display:inline-block;animation:slide 30s linear infinite}
+.ticker span{font:500 17px var(--display);padding:0 22px}
+.ticker span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-left:44px;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* interests */
+.interest{position:relative;overflow:hidden}
+.interest::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--aqua),var(--indigo),var(--pulse),var(--aqua));background-size:200% 100%;animation:shift 4s linear infinite}
+@keyframes shift{to{background-position:-200% 0}}
+
+footer{margin-top:76px;background:var(--night);color:#cbc8f0;padding:56px 0 46px}
+footer h2{color:#fff}
+footer a{color:var(--aqua);overflow-wrap:anywhere}
+.ecg{display:block;width:100%;height:60px;margin-bottom:22px}
+.ecg path{fill:none;stroke:var(--pulse);stroke-width:2;vector-effect:non-scaling-stroke}
+.ecg .run{stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:60 2000;animation:run 4s linear infinite}
+@keyframes run{from{stroke-dashoffset:60}to{stroke-dashoffset:-1400}}
+
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.seen{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .disk{max-width:230px}
+  .stats,.steps{grid-template-columns:1fr 1fr}
+  .grid3,.grid2{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .brand span{display:none}
+  .legend{font-size:11.5px}
+  .scope canvas{height:170px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .steps div::before{transform:none}
+  .pause{display:none}
+}
+
+.disk{max-width:330px!important}
+.hero{grid-template-columns:1fr 330px!important}
+@media (max-width:860px){.hero{grid-template-columns:1fr!important}.disk{max-width:260px!important}}
+.spin9{animation:spin9 30s linear infinite}
+@keyframes spin9{to{transform:rotate(360deg)}}
+.wall{fill:rgba(255,255,255,.06);stroke:#c9c5fa;stroke-width:1.6}
+.thin{fill:none;stroke:#c9c5fa;stroke-width:3.2;stroke-opacity:.55;stroke-linecap:round}
+.hole{fill:#17123d;stroke:#c9c5fa;stroke-width:1.5}
+.liq{fill:#35e0d0;opacity:0}
+.run{fill:none;stroke:#35e0d0;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.l1{animation:l1 12s linear infinite}.l2{animation:l2 12s linear infinite}.l3{animation:l3 12s linear infinite}
+.r1{animation:r1 12s linear infinite}.r2{animation:r2 12s linear infinite}
+.wet{transform-origin:0 118px;transform:scaleY(0);animation:wet 12s linear infinite}
+.tl{opacity:0;animation:tl 12s linear infinite}
+@keyframes l1{0%{opacity:0}8%,18%{opacity:.85}38%,100%{opacity:0}}
+@keyframes l2{0%,18%{opacity:0}30%,40%{opacity:.85}56%,100%{opacity:0}}
+@keyframes r1{0%,34%{stroke-dashoffset:1;opacity:0}35%{opacity:1}46%,56%{stroke-dashoffset:0;opacity:1}62%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wet{0%,44%{transform:scaleY(0);opacity:.55}64%,92%{transform:scaleY(1);opacity:.55}100%{transform:scaleY(1);opacity:0}}
+@keyframes r2{0%,62%{stroke-dashoffset:1;opacity:0}63%{opacity:1}68%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes l3{0%,67%{opacity:0}80%,91%{opacity:.85}100%{opacity:0}}
+@keyframes tl{0%,62%{opacity:0}72%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wet{transform:none;opacity:.55}.tl{opacity:1}}
 </style>
 </head>
 <body>
+<script>document.documentElement.className='js'</script>
 
-<nav>
+<nav aria-label="Main">
   <div class="wrap">
-    <span class="brand">Yuvarani KS</span>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
+    <a class="brand" href="#top" aria-label="Yuvarani Kasinathan, top of page">
+      <svg viewBox="0 0 34 22" aria-hidden="true"><path class="base" d="M1 12H9L12 7L15 12L18 2L22 20L25 12H33"/><path pathLength="100" d="M1 12H9L12 7L15 12L18 2L22 20L25 12H33"/></svg>
+      <span>Yuvarani KS</span>
+    </a>
+    <div class="links">
+      <a href="#focus">Focus</a><a href="#thesis">Thesis</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+      <a href="#skills">Skills</a><a href="#interests">Interests</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
   </div>
+  <div id="progress"></div>
 </nav>
 
-<header class="wrap">
-  <div class="kicker">Freiburg, Germany</div>
-  <h1>Yuvarani KS</h1>
-  <p class="tag">Diagnostics R&amp;D engineer: lateral flow, microfluidics &amp; sensor systems</p>
-  <p class="intro">
-    I develop point-of-care diagnostics, from the assay chemistry to the microfluidic hardware that carries it.
-    My master's thesis integrated a lateral flow immunoassay onto a centrifugal microfluidic disk for tuberculosis
-    detection (limit of detection 1–5 ng/mL). Before moving into research, I spent four years delivering enterprise
-    software at Tata Consultancy Services, which is where I learned to work to deadlines and hand work over cleanly.
-  </p>
-  <p class="intro">
-    I am looking for R&amp;D or engineering roles in diagnostics, sensing or instrumentation.
-    Open to relocation within Germany, the Netherlands and Switzerland.
-  </p>
-  <p><span class="avail">Available from <span id="avail-date">1 December 2026</span></span></p>
-  <div class="cta">
-    <a class="btn primary" href="#contact">Get in touch</a>
-    <a class="btn" href="CV_Yuva.pdf">Download CV (PDF)</a>
-    <a class="btn" href="https://linkedin.com/in/yuvakasi">LinkedIn</a>
-  </div>
+<header id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <!-- Optional photo: add passportphotoresume.jpeg next to index.html -->
+        <img class="photo" src="passportphotoresume.jpeg" alt="Yuvarani Kasinathan" onerror="this.remove()">
+        <h1>Yuvarani Kasinathan</h1>
+        <p class="role">Microfluidics R&amp;D Engineer<br>and <span class="typed" id="typed">Embedded Systems Engineer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="intro">I build and test microfluidic devices for biomedical diagnostics, and the sensing and measurement setups around them. My background joins instrumentation and control (BE) with embedded systems (MSc).</p>
+        <p class="facts"><span class="live"></span><b>Available from <span id="avail">1 January 2027</span></b><br>Freiburg im Breisgau, Germany. Open to relocation.</p>
+        <div class="cta">
+          <a class="btn main" href="#contact">Get in touch</a>
+          <a class="btn" href="#thesis">See my thesis</a>
+          <a class="btn" href="https://linkedin.com/in/yuvakasi" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
 
-  <!-- pulse (diagnostics) flowing into a sine wave (signal analysis / measurement) -->
-  <svg class="signal" viewBox="0 0 900 120" role="img" aria-label="A heartbeat pulse turning into a sine wave, representing diagnostics and signal measurement">
-    <g class="grid">
-      <line x1="0" y1="20" x2="900" y2="20"/><line x1="0" y1="60" x2="900" y2="60"/><line x1="0" y1="100" x2="900" y2="100"/>
-    </g>
-    <path class="glow" pathLength="1" d="M0,60 L150,60 L170,52 L190,60 L215,60 L228,70 L245,8 L262,105 L275,60 L310,60 L335,48 L360,60 L380,60 q32.5,-50 65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0"/>
-    <path class="trace" pathLength="1" d="M0,60 L150,60 L170,52 L190,60 L215,60 L228,70 L245,8 L262,105 L275,60 L310,60 L335,48 L360,60 L380,60 q32.5,-50 65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0"/>
-    <circle class="dot" cx="245" cy="8" r="4.5"/>
-  </svg>
+      <div class="disk">
+<svg viewBox="-205 -205 410 410" role="img" aria-label="Animated drawing of a centrifugal microfluidic disk: liquid moves outward from the loading chamber across the test strip to the waste chamber">
+ <g class="spin9">
+  <circle r="200" fill="rgba(150,140,255,.10)" stroke="#b9b4f5" stroke-width="2"/>
+  <circle r="195" fill="none" stroke="#b9b4f5" stroke-opacity=".25"/>
+  <g transform="rotate(0)"><g transform="rotate(0)"><g>
+ <path class="wall" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><path class="liq l1" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><circle class="hole" cx="0" cy="53" r="4"/>
+ <path class="thin" d="M0 82V88"/>
+ <path class="wall" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/><path class="liq l2" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/>
+ <path class="thin" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/><path class="run r1" pathLength="1" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/>
+ <rect class="wall" x="-13" y="112" width="26" height="49" rx="5"/>
+ <rect x="-7" y="118" width="14" height="37" rx="1" fill="#f4f3ff"/>
+ <rect class="wet" x="-7" y="118" width="14" height="37" fill="#35e0d0"/>
+ <rect class="tl" x="-7" y="137" width="14" height="2.6" fill="#ff4f8b"/>
+ <rect class="tl" x="-7" y="146" width="14" height="2.6" fill="#4b3fd1"/>
+ <circle class="hole" cx="-22" cy="119" r="4.2"/><circle class="hole" cx="22" cy="119" r="4.2"/><circle class="hole" cx="21" cy="144" r="3"/>
+ <path class="thin" d="M0 160 L0 173"/><path class="run r2" pathLength="1" d="M0 160 L0 173"/>
+ <path class="wall" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/><path class="liq l3" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/>
+</g></g><g transform="rotate(72)"><g>
+ <path class="wall" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><path class="liq l1" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><circle class="hole" cx="0" cy="53" r="4"/>
+ <path class="thin" d="M0 82V88"/>
+ <path class="wall" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/><path class="liq l2" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/>
+ <path class="thin" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/><path class="run r1" pathLength="1" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/>
+ <rect class="wall" x="-13" y="112" width="26" height="49" rx="5"/>
+ <rect x="-7" y="118" width="14" height="37" rx="1" fill="#f4f3ff"/>
+ <rect class="wet" x="-7" y="118" width="14" height="37" fill="#35e0d0"/>
+ <rect class="tl" x="-7" y="137" width="14" height="2.6" fill="#ff4f8b"/>
+ <rect class="tl" x="-7" y="146" width="14" height="2.6" fill="#4b3fd1"/>
+ <circle class="hole" cx="-22" cy="119" r="4.2"/><circle class="hole" cx="22" cy="119" r="4.2"/><circle class="hole" cx="21" cy="144" r="3"/>
+ <path class="thin" d="M0 160 L0 173"/><path class="run r2" pathLength="1" d="M0 160 L0 173"/>
+ <path class="wall" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/><path class="liq l3" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/>
+</g></g><g transform="rotate(144)"><g>
+ <path class="wall" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><path class="liq l1" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><circle class="hole" cx="0" cy="53" r="4"/>
+ <path class="thin" d="M0 82V88"/>
+ <path class="wall" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/><path class="liq l2" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/>
+ <path class="thin" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/><path class="run r1" pathLength="1" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/>
+ <rect class="wall" x="-13" y="112" width="26" height="49" rx="5"/>
+ <rect x="-7" y="118" width="14" height="37" rx="1" fill="#f4f3ff"/>
+ <rect class="wet" x="-7" y="118" width="14" height="37" fill="#35e0d0"/>
+ <rect class="tl" x="-7" y="137" width="14" height="2.6" fill="#ff4f8b"/>
+ <rect class="tl" x="-7" y="146" width="14" height="2.6" fill="#4b3fd1"/>
+ <circle class="hole" cx="-22" cy="119" r="4.2"/><circle class="hole" cx="22" cy="119" r="4.2"/><circle class="hole" cx="21" cy="144" r="3"/>
+ <path class="thin" d="M0 160 L0 173"/><path class="run r2" pathLength="1" d="M0 160 L0 173"/>
+ <path class="wall" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/><path class="liq l3" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/>
+</g></g><g transform="rotate(216)"><g>
+ <path class="wall" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><path class="liq l1" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><circle class="hole" cx="0" cy="53" r="4"/>
+ <path class="thin" d="M0 82V88"/>
+ <path class="wall" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/><path class="liq l2" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/>
+ <path class="thin" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/><path class="run r1" pathLength="1" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/>
+ <rect class="wall" x="-13" y="112" width="26" height="49" rx="5"/>
+ <rect x="-7" y="118" width="14" height="37" rx="1" fill="#f4f3ff"/>
+ <rect class="wet" x="-7" y="118" width="14" height="37" fill="#35e0d0"/>
+ <rect class="tl" x="-7" y="137" width="14" height="2.6" fill="#ff4f8b"/>
+ <rect class="tl" x="-7" y="146" width="14" height="2.6" fill="#4b3fd1"/>
+ <circle class="hole" cx="-22" cy="119" r="4.2"/><circle class="hole" cx="22" cy="119" r="4.2"/><circle class="hole" cx="21" cy="144" r="3"/>
+ <path class="thin" d="M0 160 L0 173"/><path class="run r2" pathLength="1" d="M0 160 L0 173"/>
+ <path class="wall" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/><path class="liq l3" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/>
+</g></g><g transform="rotate(288)"><g>
+ <path class="wall" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><path class="liq l1" d="M-8 45 Q0 38 8 45 L19 74 Q22 82 13 82 L-13 82 Q-22 82 -19 74 Z"/><circle class="hole" cx="0" cy="53" r="4"/>
+ <path class="thin" d="M0 82V88"/>
+ <path class="wall" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/><path class="liq l2" d="M-23.0 82.9 A86 86 0 0 0 23.0 82.9 Q28.3 87.0 25.9 93.5 A97 97 0 0 1 -25.9 93.5 Q-28.3 87.0 -23.0 82.9Z"/>
+ <path class="thin" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/><path class="run r1" pathLength="1" d="M13 91 C27 93 24 105 11 103 S0 106 0 113"/>
+ <rect class="wall" x="-13" y="112" width="26" height="49" rx="5"/>
+ <rect x="-7" y="118" width="14" height="37" rx="1" fill="#f4f3ff"/>
+ <rect class="wet" x="-7" y="118" width="14" height="37" fill="#35e0d0"/>
+ <rect class="tl" x="-7" y="137" width="14" height="2.6" fill="#ff4f8b"/>
+ <rect class="tl" x="-7" y="146" width="14" height="2.6" fill="#4b3fd1"/>
+ <circle class="hole" cx="-22" cy="119" r="4.2"/><circle class="hole" cx="22" cy="119" r="4.2"/><circle class="hole" cx="21" cy="144" r="3"/>
+ <path class="thin" d="M0 160 L0 173"/><path class="run r2" pathLength="1" d="M0 160 L0 173"/>
+ <path class="wall" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/><path class="liq l3" d="M-47.4 165.3 A172 172 0 0 0 47.4 165.3 Q56.8 169.7 51.3 178.8 A186 186 0 0 1 -51.3 178.8 Q-56.8 169.7 -47.4 165.3Z"/>
+</g></g></g>
+  <circle class="hole" r="7"/><circle r="2.5" fill="#b9b4f5"/>
+ </g>
+ <path d="M-170 -82 A188 188 0 0 1 -78 -171" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<p>Centrifugal lab-on-disk: sample moves outward across the test strip (schematic)</p>
+</div>
+    </div>
 
-  <div class="stats">
-    <div class="stat"><b>1–5 ng/mL</b><span>TB biomarker LoD, lateral flow assay on a microfluidic disk</span></div>
-    <div class="stat"><b>4 years</b><span>enterprise software delivery, TCS</span></div>
-    <div class="stat"><b>4 labs</b><span>IMTEK, LivMats, Fraunhofer ISE, Hahn-Schickard</span></div>
-    <div class="stat"><b>3rd of 227</b><span>Bachelor's cohort, Anna University</span></div>
+    <div class="scope">
+      <canvas id="signal" role="img" aria-label="Animated signal: a sensor waveform passes through a microchip and becomes a heartbeat trace"></canvas>
+      <div class="legend"><span>Microsystem sensor signal</span><span>Chip</span><span>Biomedical heartbeat</span></div>
+    </div>
+    <button class="pause" id="pause" type="button" aria-pressed="false">Pause animations</button>
   </div>
 </header>
 
 <main class="wrap">
 
-<section id="experience">
-  <h2>Experience</h2>
+<div class="stats reveal">
+  <div class="stat"><b><span data-count="0.1" data-dec="1">0.1</span> ng/mL</b><span>LAM limit of detection, off-disk</span></div>
+  <div class="stat"><b><span data-count="0.591" data-dec="3">0.591</span> ng/mL</b><span>LAM limit of detection, on-disk</span></div>
+  <div class="stat"><b>Rank <span data-count="3" data-dec="0">3</span></b><span>BE Instrumentation and Control, Anna University</span></div>
+  <div class="stat"><b><span data-count="7.5" data-dec="1">7.5</span></b><span>IELTS score, English C1</span></div>
+</div>
 
-  <div class="role">
-    <div class="meta">Jun 2026 – present</div>
-    <h3>Research Assistant, Sensor Systems (Wissenschaftliche Hilfskraft, post-master)</h3>
-    <div class="meta">LivMats, University of Freiburg</div>
-    <ul>
-      <li>Develop and characterize triboelectric nanogenerator (TENG) systems for vibration energy harvesting and sensing</li>
-      <li>Build measurement setups and analyze sensor signals in Python (FFT, crest factor, wavelet transforms)</li>
-      <li>Troubleshoot measurement issues and improve experiments through structured data analysis</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="meta">Nov 2024 – Dec 2025</div>
-    <h3>Research Assistant, Bioassay Development &amp; Microfluidics</h3>
-    <div class="meta">IMTEK, University of Freiburg, in collaboration with Hahn-Schickard</div>
-    <ul>
-      <li>Led the assay side of a tuberculosis diagnostics project end to end (master's thesis, see Projects)</li>
-      <li>Fluorescence measurements and quantitative ImageJ analysis of assay performance</li>
-      <li>Developed protocols and wrote the technical documentation</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="meta">May 2024 – Apr 2025</div>
-    <h3>Research Assistant, Material Science</h3>
-    <div class="meta">LivMats, University of Freiburg</div>
-    <ul>
-      <li>COMSOL Multiphysics simulations validated against experimental measurements</li>
-      <li>Material characterization and sensor integration</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="meta">Jul 2023 – Nov 2023</div>
-    <h3>Research Assistant, Microscopy &amp; Measurements</h3>
-    <div class="meta">Fraunhofer Institute for Solar Energy Systems ISE</div>
-    <ul>
-      <li>Microscopy, cleanroom procedures and precision measurements</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="meta">Oct 2022 – Feb 2024</div>
-    <h3>Research Assistant, Web Application Development</h3>
-    <div class="meta">IMTEK, University of Freiburg</div>
-    <ul>
-      <li>Built a browser-based surface analysis tool for the simulation department (JavaScript, HTML, CSS/Bootstrap)</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="meta">Dec 2017 – May 2022</div>
-    <h3>System Engineer &amp; Application Developer</h3>
-    <div class="meta">Tata Consultancy Services, Kochi, India</div>
-    <ul>
-      <li>Built responsive front-end interfaces for Allianz Australia Insurance and a Digi Store Industry 4.0 project (JavaScript, AngularJS, Java, Spring Security)</li>
-      <li>Worked directly with international clients and cross-functional teams in Agile/Scrum; unit testing with Jasmine</li>
-    </ul>
+<section id="focus">
+  <h2 class="reveal">What I work on</h2>
+  <p class="lead reveal">Two skill sets that meet in one place: devices that measure something about a patient.</p>
+  <div class="grid2">
+    <article class="card reveal">
+      <svg class="icon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22"/><circle cx="26" cy="26" r="4"/><path class="a" d="M26 22C26 14 38 20 36 11"/><path class="a" d="M30 28C37 32 29 40 40 40"/></svg>
+      <h3>Microfluidics R&amp;D</h3>
+      <ul>
+        <li>Device design and prototyping, centrifugal lab-on-disk</li>
+        <li>Fabrication: laser cutting, sealing with COC and 3M foils, 3D printing</li>
+        <li>Assay development: lateral flow, sandwich ELISA, EDC/NHS coupling</li>
+        <li>Validation: LoD, reproducibility, root cause analysis</li>
+      </ul>
+    </article>
+    <article class="card reveal">
+      <svg class="icon" viewBox="0 0 52 52" aria-hidden="true"><rect x="13" y="13" width="26" height="26" rx="4"/><path d="M19 13V5M26 13V5M33 13V5M19 47v-8M26 47v-8M33 47v-8M5 19h8M5 33h8M39 19h8M39 33h8"/><path class="a" d="M16 26h5l3-6 5 12 3-6h5"/></svg>
+      <h3>Embedded systems and instrumentation</h3>
+      <ul>
+        <li>Sensors: ultrasound, magnetometer, inertial, gas, pressure, temperature</li>
+        <li>Arduino, breadboard circuits, oscilloscope measurements</li>
+        <li>Instrument control with Python and LabVIEW</li>
+        <li>Signal analysis and power electronics</li>
+      </ul>
+    </article>
   </div>
 </section>
 
-<section id="projects">
-  <h2>Projects</h2>
+<section id="thesis">
+  <h2 class="reveal">Master's thesis</h2>
+  <p class="lead reveal">Performance evaluation of a lateral flow assay off-disk and on-disk.</p>
+  <article class="thesis reveal">
+    <h3>LAM lateral flow assay on a centrifugal microfluidic platform for tuberculosis diagnosis</h3>
+    <p class="where">IMTEK, University of Freiburg, with Hahn-Schickard. Nov 2024 to Dec 2025</p>
+    <p>I developed a fluorescence-based assay for lipoarabinomannan (LAM), a tuberculosis biomarker that does not need a sputum sample, and integrated it into a centrifugal microfluidic disk. The sample is loaded by hand and centrifugal force drives it through the channels.</p>
 
-  <article class="project">
-    <span class="badge">Master's thesis · IMTEK × Hahn-Schickard</span>
-    <h3>Lateral flow assay on a centrifugal microfluidic platform for tuberculosis diagnosis</h3>
-    <p>
-      Sputum-based TB testing is slow and hard to deploy outside a laboratory. This project targeted
-      lipoarabinomannan (LAM) as a non-invasive biomarker and integrated a lateral flow immunoassay directly onto a
-      centrifugal microfluidic disk, a novel integration to our knowledge, as a step toward point-of-care TB diagnosis without a sputum sample.
-    </p>
-
-    <figure class="figure">
-      <svg width="420" height="110" viewBox="0 0 420 110" role="img" aria-label="Lateral flow test strip schematic with sample pad, test line and control line">
-        <rect x="10" y="30" width="400" height="44" rx="10" fill="#ffffff" stroke="#9fc9c9" stroke-width="2"/>
-        <rect x="10" y="30" width="70" height="44" rx="10" fill="#dff4f3" stroke="#9fc9c9" stroke-width="2"/>
-        <rect x="170" y="30" width="190" height="44" fill="#f7fcfc"/>
-        <rect class="tline" x="215" y="30" width="6" height="44" fill="#ff4d6a"/>
-        <rect x="285" y="30" width="6" height="44" fill="#009a9a"/>
-        <path d="M95 52 H195" stroke="#009a9a" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
-        <path d="M195 52 l-8 -5 v10 z" fill="#009a9a"/>
-        <text x="45" y="98" font-size="13" text-anchor="middle" fill="#4f6477">Sample</text>
-        <text x="218" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#ff4d6a">T</text>
-        <text x="288" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#009a9a">C</text>
-        <text x="253" y="98" font-size="13" text-anchor="middle" fill="#4f6477">Test / Control</text>
+    <figure>
+      <svg viewBox="0 0 420 110" role="img" aria-label="Lateral flow test strip schematic with sample pad, test line and control line">
+        <rect x="10" y="30" width="400" height="44" rx="10" fill="#ffffff" stroke="#a7a2dc" stroke-width="2"/>
+        <rect x="10" y="30" width="70" height="44" rx="10" fill="#d9f8f4" stroke="#a7a2dc" stroke-width="2"/>
+        <rect x="170" y="30" width="190" height="44" fill="#f5f4fc"/>
+        <rect class="tline" x="215" y="30" width="6" height="44" fill="#ff4f8b"/>
+        <rect x="285" y="30" width="6" height="44" fill="#4b3fd1"/>
+        <path class="sample-flow" d="M95 52 H195" stroke="#4b3fd1" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+        <path d="M195 52 l-8 -5 v10 z" fill="#4b3fd1"/>
+        <text x="45" y="98" font-size="13" text-anchor="middle" fill="#5a5780">Sample</text>
+        <text x="218" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#d6246a">T</text>
+        <text x="288" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#4b3fd1">C</text>
+        <text x="253" y="98" font-size="13" text-anchor="middle" fill="#5a5780">Test / Control</text>
       </svg>
       <figcaption>Lateral flow test strip (schematic): sample, test line (T), control line (C)</figcaption>
     </figure>
 
-    <ul>
-      <li>Optimized assay sensitivity to a limit of detection of 1–5 ng/mL</li>
-      <li>Diagnosed the root causes of microfluidic flow failures and redesigned the disk geometry and protocol around them</li>
-      <li>Validated results with fluorescence microscopy and quantitative ImageJ analysis</li>
-    </ul>
-  </article>
-
-  <article class="project">
-    <span class="badge alt">Ongoing research · LivMats, University of Freiburg</span>
-    <h3>TENG vibration sensing: measurement and signal analysis</h3>
-    <p>
-      Experimental work on triboelectric nanogenerators as vibration energy harvesters and sensors. The project is ongoing, so no results are shown here.
-    </p>
-    <ul>
-      <li>Measurement setups and oscilloscope-based signal acquisition</li>
-      <li>Python signal analysis: FFT, crest factor and wavelet transforms</li>
-      <li>Rectifier and energy storage circuits on breadboard, including troubleshooting</li>
-    </ul>
+    <div class="steps">
+      <div><strong>Assay</strong>Limit of detection of 0.1 ng/mL off-disk and 0.591 ng/mL on-disk, comparable to AlereLAM (0.25 to 0.5 ng/mL)</div>
+      <div><strong>Fabrication</strong>Fabricated membranes for assay development, with test lines printed using BioDot. Fabricated and sealed disks using laser cutting and bonding. 3D printed SolidWorks holders for microscope measurement</div>
+      <div><strong>Failure analysis</strong>Traced flow failures, nonspecific binding and bead aggregation to their causes with systematic tests</div>
+      <div><strong>Measurement</strong>Quantitative fluorescence analysis in ImageJ, improving reproducibility</div>
+    </div>
   </article>
 </section>
 
-<section id="skills" class="skills">
-  <h2>Skills</h2>
-  <p class="meta">Grouped by depth, so you can see what I use hands-on and what I know from coursework.</p>
-
-  <h3>Hands-on (thesis and research work)</h3>
-  <div class="chips">
-    <span>Lateral flow immunoassay</span><span>Sandwich ELISA</span><span>EDC/NHS coupling</span>
-    <span>Centrifugal microfluidics</span><span>Lab-on-disk fabrication</span><span>Laser cutting &amp; bonding</span>
-    <span>Fluorescence microscopy</span><span>Plate reader</span><span>Cleanroom / lithography</span>
-    <span>TENG / vibration energy harvesting</span><span>Oscilloscope &amp; signal analysis</span><span>Breadboard prototyping</span>
-    <span>Python</span><span>MATLAB</span><span>LabVIEW</span><span>Origin</span><span>ImageJ / Fiji</span>
-    <span>COMSOL Multiphysics</span><span>JavaScript / AngularJS</span><span>Java / Spring Security</span><span>REST APIs</span>
-    <span>Agile / Scrum</span><span>Jira</span><span>SOP &amp; protocol writing</span>
+<section id="experience">
+  <h2 class="reveal">Experience</h2>
+  <p class="lead reveal">Research labs in Freiburg, after more than four years in industry.</p>
+  <div class="timeline" id="timeline">
+    <div class="grow" id="grow"></div>
+    <div class="item reveal"><div class="date">Jun 2026 to Sep 2026</div><h3>Research Assistant, Sensor Systems</h3><div class="org">LivMats, University of Freiburg</div>
+      <ul><li>Built breadboard measurement circuits for triboelectric vibration sensing and measured their output with an oscilloscope</li><li>Analysed signals in Python using FFT and wavelet methods</li></ul></div>
+    <div class="item reveal"><div class="date">Nov 2024 to Dec 2025</div><h3>Research Assistant and Master's Thesis, Microfluidic Systems and Biosensors</h3><div class="org">IMTEK, University of Freiburg, with Hahn-Schickard</div>
+      <ul><li>Developed and integrated the LAM lateral flow assay (<a href="#thesis">see thesis</a>)</li></ul></div>
+    <div class="item reveal"><div class="date">May 2024 to Apr 2025</div><h3>Research Assistant, Materials and Microsystems</h3><div class="org">LivMats, University of Freiburg</div>
+      <ul><li>Simulated thermoelectric materials with finite-element modelling in COMSOL and validated the models against measurements</li><li>Measured thermal and electrical properties on a custom thin-film setup, and extended the Python software for instrument control and data processing</li></ul></div>
+    <div class="item reveal"><div class="date">Jul 2023 to Nov 2023</div><h3>Research Assistant, Measurements and Microscopy</h3><div class="org">Fraunhofer Institute for Solar Energy Systems ISE</div>
+      <ul><li>Carried out measurements and microscopy in the cleanroom under strict protocols</li><li>Used rheology to study material properties</li><li>Performed laser cut measurements on a solar wafer</li></ul></div>
+    <div class="item reveal"><div class="date">Dec 2017 to May 2022</div><h3>System Engineer and Application Developer</h3><div class="org">Tata Consultancy Services, Kochi, India</div>
+      <ul><li>Delivered frontend modules for international clients in Agile/Scrum teams</li><li>Supported debugging, testing and code reviews, and prepared KPI reports for management</li></ul></div>
   </div>
+</section>
 
-  <h3>Working knowledge (coursework or limited project use)</h3>
-  <div class="chips light">
-    <span>PCR / qPCR</span><span>Nucleic acid extraction</span><span>Cell culture</span><span>Chromatography</span><span>Electrophoresis</span>
-    <span>SolidWorks</span><span>ANSYS</span><span>SQL</span><span>3D printing</span>
-    <span>PID / PLC / SCADA</span><span>Power electronics</span><span>Microcontrollers (Arduino)</span>
+<section id="projects">
+  <h2 class="reveal">Training and projects</h2>
+  <p class="lead reveal">Where the instrumentation and control foundation comes from.</p>
+  <div class="grid2">
+    <article class="card reveal"><h3>Process automation training</h3><div class="org">Emerson Automation, 2017</div><p>Worked with P&amp;ID diagrams, process instrumentation and power electronics.</p></article>
+    <article class="card reveal"><h3>Combustion control for a crude pre-heater</h3><div class="org">CPCL Chennai, 2016 to 2017</div><p>Designed a feedforward and feedback control scheme and simulated it in MATLAB within a PLC/SCADA architecture. Gained power plant exposure.</p></article>
+    <article class="card reveal"><h3>DCS and PLC overview</h3><div class="org">Yokogawa India Private Limited</div><p>Issued Jul 2016.</p></article>
+    <article class="card reveal"><h3>Working models</h3><div class="org">Anna University, 2013 to 2017</div><p>A distance-measurement system with ultrasound sensors and RF to detect obstacles, and a flow control model.</p></article>
+  </div>
+</section>
+</main>
+
+<div class="ticker" aria-hidden="true"><div id="ticker">
+  <span>Microfluidics</span><span>Instrumentation</span><span>Device prototyping</span><span>Embedded systems</span><span>Python and MATLAB</span>
+</div></div>
+
+<main class="wrap">
+<section id="skills">
+  <h2 class="reveal">Technical skills</h2>
+  <p class="lead reveal">From fabricating a device to analysing what it measures.</p>
+  <div class="grid2">
+    <div class="card reveal"><h3>Microfluidics and fabrication</h3><div class="chips"><span>Device design</span><span>Centrifugal lab-on-disk</span><span>Laser cutting</span><span>COC and 3M foil sealing</span><span>3D printing</span><span>Cleanroom processing</span><span>Microfabrication</span></div></div>
+    <div class="card reveal"><h3>Electronics and instrumentation</h3><div class="chips"><span>Sensors</span><span>Arduino</span><span>Breadboard circuits</span><span>Oscilloscope</span><span>LabVIEW</span><span>Python instrument control</span><span>Power electronics</span></div></div>
+    <div class="card reveal"><h3>Assay development and validation</h3><div class="chips"><span>Lateral flow immunoassay</span><span>Sandwich ELISA</span><span>EDC/NHS coupling</span><span>Assay validation</span><span>LoD analysis</span><span>Reproducibility</span><span>Root cause analysis</span><span>pH measurement and analysis</span><span>Buffer and reagent preparation</span><span>Biological sample handling</span></div></div>
+    <div class="card reveal"><h3>Detection and analysis</h3><div class="chips"><span>ZEISS fluorescence microscopy</span><span>Tecan absorbance</span><span>ImageJ / Fiji</span><span>FFT</span><span>Wavelets</span><span>Origin</span><span>Excel</span></div></div>
+    <div class="card reveal"><h3>Simulation and design</h3><div class="chips"><span>COMSOL Multiphysics</span><span>SolidWorks</span><span>Ansys</span><span>MATLAB</span></div></div>
+    <div class="card reveal"><h3>Programming and documentation</h3><div class="chips"><span>Python</span><span>MATLAB</span><span>Java</span><span>C / C++</span><span>Frontend frameworks</span><span>LaTeX</span><span>Technical documentation</span></div></div>
+  </div>
+</section>
+
+<section id="interests">
+  <h2 class="reveal">Interests</h2>
+  <p class="lead reveal">What I want to keep working on and learn next.</p>
+  <div class="grid3">
+    <div class="card interest reveal"><h3>Point-of-care microfluidics</h3><p>Reliable devices that give real-time diagnostic results close to the patient.</p></div>
+    <div class="card interest reveal"><h3>BioMEMS and assays</h3><p>Bringing assay chemistry and microsystems together in one device.</p></div>
+    <div class="card interest reveal"><h3>Patient monitoring</h3><p>Sensor readout for remote and continuous monitoring.</p></div>
+    <div class="card interest reveal"><h3>Embedded systems</h3><p>Microcontrollers and microprocessors, with signal analysis and processing.</p></div>
+    <div class="card interest reveal"><h3>Instrumentation, control and sensors</h3><p>Measurement setups, control systems and the sensors that feed them.</p></div>
+    <div class="card interest reveal"><h3>Data analysis</h3><p>Turning measured data into clear, reliable results.</p></div>
+  </div>
+  <div class="card interest reveal" style="margin-top:18px"><h3>Skills I want to develop</h3>
+    <div class="chips"><span>Organoids</span><span>3D cell culture</span><span>Animal cell culture</span><span>Biomaterials</span><span>DNA extraction</span><span>Other biological techniques</span></div>
   </div>
 </section>
 
 <section id="education">
-  <h2>Education</h2>
-  <div class="role">
-    <h3>M.Sc. Embedded Systems Engineering</h3>
-    <div class="meta">Albert-Ludwigs-Universität Freiburg, Germany · May 2022 – Oct 2025 · grade 2.1 (German scale)</div>
-    <p>Biomedical option within Advanced Microsystems, plus biotechnology subjects. Thesis at IMTEK/Hahn-Schickard (see Projects).</p>
+  <h2 class="reveal">Education</h2>
+  <p class="lead reveal">Engineering in India and Germany.</p>
+  <div class="grid2">
+    <div class="card reveal"><h3>MSc Embedded Systems Engineering</h3><div class="org">Albert-Ludwigs-Universität Freiburg</div><p>May 2022 to Oct 2025. Grade 2.1 (German scale).</p></div>
+    <div class="card reveal"><h3>BE Instrumentation and Control Engineering</h3><div class="org">Anna University, Chennai</div><p>Jun 2013 to Apr 2017. Grade 1.6 (German scale), Rank 3.</p></div>
+    <div class="card reveal"><h3>Relevant coursework</h3><p>Microsystems Technology with cleanroom course, MEMS, BioMEMS, Assembly and Packaging Technology (gas and pressure sensor design), Finite Elements Lab, Biomedical Instrumentation, Power Electronics, Applied Thermodynamics and Fluid Mechanics.</p></div>
+    <div class="card reveal"><h3>Award and languages</h3><p>Best Presenter Award, International Conference on Latest Trends (2016), for a concept to monitor pulmonary arterial hypertension with nanomedibots.</p><p>English C1 (IELTS 7.5). German B1, working towards C1. Tamil native.</p></div>
   </div>
-  <div class="role">
-    <h3>B.E. Instrumentation and Control Engineering</h3>
-    <div class="meta">Sri Sairam Engineering College, Anna University, Chennai · Jun 2013 – Apr 2017 · grade 1.6 (German scale) · rank 3rd of 227</div>
-  </div>
-
-  <h3 style="margin-top:22px">Awards</h3>
-  <ul>
-    <li>Best Presenter Award, International Conference on Latest Trends (2016): nanomedibots for pulmonary arterial hypertension</li>
-  </ul>
-
-  <h3 style="margin-top:22px">Languages</h3>
-  <p>Tamil (native) · English (C1) · German (B1, targeting B2 by February 2027)</p>
 </section>
-
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <h2 style="margin-top:0">Contact</h2>
-    <p>
-      <a href="mailto:yuvaranikasinathan21@gmail.com">yuvaranikasinathan21@gmail.com</a> ·
-      <a href="https://linkedin.com/in/yuvakasi">linkedin.com/in/yuvakasi</a><br>
-      Freiburg im Breisgau, Germany
-    </p>
+    <svg class="ecg" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+      <path id="e1" d="M0 34H180L195 26L210 34H232L242 44L255 4L270 56L282 34H320L340 22L360 34H640L655 26L670 34H692L702 44L715 4L730 56L742 34H780L800 22L820 34H1000"/>
+      <path class="run" d="M0 34H180L195 26L210 34H232L242 44L255 4L270 56L282 34H320L340 22L360 34H640L655 26L670 34H692L702 44L715 4L730 56L742 34H780L800 22L820 34H1000"/>
+    </svg>
+    <h2>Let's talk</h2>
+    <p>I am open to engineering roles that match my qualifications, experience and interests.</p>
+    <p><a href="mailto:yuvaranikasinathan21@gmail.com">yuvaranikasinathan21@gmail.com</a><br>
+       <a href="https://linkedin.com/in/yuvakasi" target="_blank" rel="noopener">linkedin.com/in/yuvakasi</a><br>
+       Freiburg im Breisgau, Germany</p>
   </div>
 </footer>
 
 <script>
-  // Availability date: always the 1st of next month (in November it shows 1 December).
-  (function () {
-    try {
-      var now = new Date();
-      var next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-      var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-      document.getElementById("avail-date").textContent = "1 " + months[next.getMonth()] + " " + next.getFullYear();
-    } catch (e) {}
-  })();
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, paused = false;
+  var $ = function(id){return document.getElementById(id)};
+
+  /* availability: 1st of next month */
+  var n = new Date(), d = new Date(n.getFullYear(), n.getMonth()+1, 1);
+  $('avail').textContent = '1 ' + d.toLocaleString('en-GB',{month:'long'}) + ' ' + d.getFullYear();
+
+  /* sensor signal -> chip -> heartbeat */
+  var c = $('signal'), x = c.getContext('2d'), W, H, t = 0, last = null;
+  function size(){
+    var r = devicePixelRatio || 1; W = c.clientWidth; H = c.clientHeight;
+    c.width = W*r; c.height = H*r; x.setTransform(r,0,0,r,0,0); draw();
+  }
+  function bump(p,m,w){return Math.exp(-Math.pow((p-m)/w,2))}
+  function ecg(p){return .13*bump(p,.18,.035) - .14*bump(p,.34,.012) + bump(p,.38,.015) - .3*bump(p,.42,.014) + .24*bump(p,.64,.055)}
+  function sensor(u){var k=2*Math.PI*u/beatLen(); return .55*Math.sin(3*k) + .2*Math.sin(8*k+1) + .08*Math.sin(22*k)}
+  function beatLen(){return Math.max(150,W*.2)}
+  function trace(a,b,fn,color){
+    x.beginPath();
+    for(var i=a;i<=b;i+=1.5){ var y=fn(i); i===a ? x.moveTo(i,y) : x.lineTo(i,y); }
+    x.strokeStyle=color; x.lineJoin='round';
+    x.globalAlpha=.18; x.lineWidth=8; x.stroke();
+    x.globalAlpha=1; x.lineWidth=2.2; x.stroke();
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    x.strokeStyle='#241d55'; x.lineWidth=1; x.beginPath();
+    for(var g=0;g<=W;g+=28){x.moveTo(g,0);x.lineTo(g,H)}
+    for(var h=H/2%28;h<=H;h+=28){x.moveTo(0,h);x.lineTo(W,h)}
+    x.stroke();
+    var mid=H/2, chip=Math.min(86,W*.18), L=W/2-chip/2, R=W/2+chip/2, shift=t*70, beat=beatLen();
+    trace(0,L,function(i){return mid - sensor(i-shift)*H*.32},'#35e0d0');
+    var hy=function(i){var p=(((i-shift)/beat)%1+1)%1; return mid - ecg(p)*H*.46};
+    trace(R,W,hy,'#ff4f8b');
+    /* beat phase as it leaves the chip drives the chip glow */
+    var q=(((R-shift)/beat)%1+1)%1, k=bump(q,.38,.07), s=chip*.62, cx=W/2;
+    x.strokeStyle='#8f89d6'; x.lineWidth=2; x.beginPath();
+    for(var j=-1;j<=1;j++){
+      var o=j*s*.28;
+      x.moveTo(cx+o,mid-s/2);x.lineTo(cx+o,mid-s/2-9);x.moveTo(cx+o,mid+s/2);x.lineTo(cx+o,mid+s/2+9);
+    }
+    x.moveTo(L,mid);x.lineTo(cx-s/2,mid);x.moveTo(cx+s/2,mid);x.lineTo(R,hy(R));
+    x.stroke();
+    x.shadowColor='#ffbc4b'; x.shadowBlur=8+30*k;
+    x.fillStyle='#221a57'; x.strokeStyle='#ffbc4b';
+    x.fillRect(cx-s/2,mid-s/2,s,s); x.strokeRect(cx-s/2,mid-s/2,s,s);
+    x.shadowBlur=0; x.fillStyle='#ffbc4b';
+    x.beginPath(); x.arc(cx,mid,4+5*k,0,7); x.fill();
+    /* droplets carried along the sensor trace */
+    for(var m=0;m<4;m++){
+      var px=(((t*70/beat + m)*L/4)%L);
+      x.fillStyle='#fff'; x.beginPath(); x.arc(px, mid - sensor(px-shift)*H*.32, 3, 0, 7); x.fill();
+    }
+  }
+  function loop(now){
+    if(last!==null && !paused) t += Math.min(now-last,50)/1000;
+    last = now; if(!paused) draw(); requestAnimationFrame(loop);
+  }
+  addEventListener('resize', size); size();
+  window.signalFrame = function(v){ paused = true; t = v; draw(); }; /* used to export the GIF */
+  if(!reduce) requestAnimationFrame(loop);
+
+  $('pause').addEventListener('click', function(){
+    paused = !paused;
+    document.body.classList.toggle('paused', paused);
+    this.setAttribute('aria-pressed', paused);
+    this.textContent = paused ? 'Play animations' : 'Pause animations';
+  });
+
+  /* typed second title */
+  if(!reduce){
+    var words=['Embedded Systems Engineer','Biomedical Device Developer','Instrumentation Engineer'],
+        w=0, i=words[0].length, del=true, el=$('typed');
+    setTimeout(function start(){
+      var wait=70;
+      if(!paused){
+        i += del ? -1 : 1; el.textContent = words[w].slice(0,i);
+        if(del && i===0){del=false; w=(w+1)%words.length}
+        else if(!del && i===words[w].length){del=true; wait=2800}
+        else if(del) wait=35;
+      }
+      setTimeout(start,wait);
+    },3000);
+  }
+
+  /* ticker: duplicate once for a seamless loop */
+  $('ticker').innerHTML += $('ticker').innerHTML;
+
+  /* scroll reveal and number count-up */
+  function count(el){
+    var end=+el.dataset.count, dec=+el.dataset.dec, s=null;
+    requestAnimationFrame(function step(now){
+      s = s===null ? now : s; var p=Math.min((now-s)/1400,1);
+      el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(dec);
+      if(p<1) requestAnimationFrame(step);
+    });
+  }
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(list){
+      list.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.classList.add('seen'); io.unobserve(e.target);
+        if(!reduce) e.target.querySelectorAll('[data-count]').forEach(count);
+      });
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('seen')});
+
+  /* progress bar, timeline fill, active menu item */
+  var links=[].slice.call(document.querySelectorAll('.links a'));
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    $('progress').style.transform='scaleX('+(max?scrollY/max:0)+')';
+    var r=$('timeline').getBoundingClientRect();
+    $('grow').style.transform='scaleY('+Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height))+')';
+    var cur=null;
+    links.forEach(function(a){ if(document.querySelector(a.hash).getBoundingClientRect().top < innerHeight*.4) cur=a; });
+    links.forEach(function(a){a.classList.toggle('on',a===cur)});
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
 </script>
 </body>
 </html>
